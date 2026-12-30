@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Phishing URL Risk Analyzer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal-icons.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>PhishGuard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" id="analyzeBtn" class="active">Analyzer</a></li>
+            <li><a href="#" id="historyBtn">History</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="header-section">
+            <div class="logo-box">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <h1>PhishGuard</h1>
+                <p>Phishing URL Risk Analyzer</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="urlInput" placeholder="Enter the URL to analyze...">
+                    <button id="analyzeBtnMobile" class="analyze-btn">
+                        <i class="fas fa-play"></i> Analyze
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="risk-card" id="riskCard">
+            <div class="card-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Risk Assessment</h3>
+            </div>
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-value" id="scoreValue">0</span>/100
+                </div>
+                <div class="risk-level" id="riskLevel">Low Risk</div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="analysis-status" id="analysisStatus">Ready for analysis</div>
+        </div>
+
+        <div class="recommendations-card" id="recommendationsCard" style="display: none;">
+            <div class="card-header">
+                <h3><i class="fas fa-lightbulb"></i> Security Recommendations</h3>
+            </div>
+            <div class="recommendations-list" id="recommendationsList">
+                <!-- Recommendations will be populated here -->
+            </div>
+        </div>
+
+        <div class="history-section" id="historySection" style="display: none;">
+            <div class="card-header">
+                <h3><i class="fas fa-history"></i> Analysis History</h3>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History entries will be populated here -->
+            </div>
+            <button class="clear-history-btn" style="width: 100%; margin-top: 1rem; padding: 0.75rem; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">
+                <i class="fas fa-trash"></i> Clear History
+            </button>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
